@@ -10,9 +10,12 @@ import me.athlaeos.enchantssquared.enchantments.on_attacked.TriggerOnAttackedEnc
 import me.athlaeos.enchantssquared.enchantments.on_damaged.TriggerOnDamagedEnchantment;
 import me.athlaeos.enchantssquared.hooks.WorldGuardHook;
 import me.athlaeos.enchantssquared.managers.CustomEnchantManager;
+import me.athlaeos.enchantssquared.managers.CustomStatusManager;
 import me.athlaeos.enchantssquared.managers.EntityEquipmentCacheManager;
 import me.athlaeos.enchantssquared.utility.EntityUtils;
 import me.athlaeos.enchantssquared.utility.ItemUtils;
+import me.athlaeos.enchantssquared.statuses.on_attacked.TriggerOnAttackedStatus;
+import me.athlaeos.enchantssquared.statuses.CustomStatus;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

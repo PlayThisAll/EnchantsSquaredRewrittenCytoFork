@@ -1676,6 +1676,13 @@ enchantment_configuration:
       - density
       - breach
 
+#all status effect based enchants will have their related status effects here.
+status_effect_configuration:
+  void_touched:
+    damage_base: 1.4
+    damage_lv: 0.3
+    time_scale: 0.9 # % of damage that scales with time passed, aproaching full value as status effect is about to run out.
+
 # All usable compatible_with values, editing these values does not change anything
 compatible_with_values:
   - SWORDS

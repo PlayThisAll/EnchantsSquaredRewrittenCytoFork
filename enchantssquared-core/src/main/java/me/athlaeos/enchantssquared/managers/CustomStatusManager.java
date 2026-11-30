@@ -1,6 +1,20 @@
 package me.athlaeos.enchantssquared.managers;
 
+import org.bukkit.scheduler.BukkitRunnable;
+
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
+
+import me.athlaeos.enchantssquared.EnchantsSquared;
 import me.athlaeos.enchantssquared.statuses.on_attacked.*;
+import me.athlaeos.enchantssquared.statuses.CustomStatus;
+import me.athlaeos.enchantssquared.statuses.StatusData;
+
+import java.util.function.Predicate;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.stream.Collectors;
+import java.util.Comparator;
 
 public class CustomStatusManager {
     private static CustomStatusManager manager;
@@ -15,8 +29,9 @@ public class CustomStatusManager {
             public void run() {
                 tickCount++;
             }
-        }.runTaskTimer(EnchantsSquared.getInstance(), 0L, 1L);
+        }.runTaskTimer(EnchantsSquared.getPlugin(), 0L, 1L);
 
+        allStatuses = HashBiMap.create();
         registerStatuses();
     }
 

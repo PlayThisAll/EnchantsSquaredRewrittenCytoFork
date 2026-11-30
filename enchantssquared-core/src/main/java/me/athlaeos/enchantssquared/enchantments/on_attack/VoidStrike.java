@@ -8,6 +8,9 @@ import me.athlaeos.enchantssquared.enchantments.*;
 import me.athlaeos.enchantssquared.enchantments.on_death.TriggerOnDeathEnchantment;
 import me.athlaeos.enchantssquared.domain.MaterialClassType;
 import me.athlaeos.enchantssquared.utility.ItemUtils;
+import me.athlaeos.enchantssquared.managers.CustomStatusManager;
+import me.athlaeos.enchantssquared.statuses.CustomStatus;
+import me.athlaeos.enchantssquared.statuses.StatusData;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -34,15 +37,12 @@ import org.jetbrains.annotations.Nullable;
 
 public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantment {
 
-    private final double damage_base;
-    private final double damage_lv;
     private final double time_base;
     private final double time_lv;
-    private final double ranged_damage_penalty;
     private final YamlConfiguration config;
     private final Collection<String> incompatibleVanillaEnchantments;
     private final Collection<String> incompatibleCustomEnchantments;
-    private final CustomStatus statusEffect; 
+    private final String statusEffect; 
 
     public VoidStrike(int id, String type) {
         super(id, type);
@@ -52,7 +52,11 @@ public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantm
         this.naturallyCompatibleWith = new HashSet<>(config.getStringList("enchantment_configuration.void_strike.compatible_with"));
         this.incompatibleVanillaEnchantments = new HashSet<>(config.getStringList("enchantment_configuration.void_strike.incompatible_vanilla_enchantments"));
         this.incompatibleCustomEnchantments = new HashSet<>(config.getStringList("enchantment_configuration.void_strike.incompatible_custom_enchantments"));
-        this.statusEffect = CustomStatusManager.getInstance().getStatusFromType("void_touch");
+        this.statusEffect = "void_touch"; //I know- bad practice to harcode it like that...
+        //that's it- my bad design trying to mimic whatever design I found is to blame here.
+        //not sure what someone would get out of modifying the status effect though- unless to troll upon a restart.
+        //what something does is already hard coded- sure, it's kinda lame to separate length and actuall effects like this-
+        //but whatever! I am the programmer here, so far I'm the only one that suffers.
 
         this.icon = ItemUtils.getIconFromConfig(config, "enchantment_configuration.void_strike.icon", createIcon(Material.CRYING_OBSIDIAN));
     }
@@ -70,8 +74,9 @@ public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantm
     public void onAttack(EntityDamageByEntityEvent e, int level, LivingEntity realAttacker) {
         LivingEntity victim = (LivingEntity) e.getEntity();
         if (shouldEnchantmentCancel(level, realAttacker, victim.getLocation())) return;
-        long length = time_base + ((level - 1) * time_lv);
-        Bukkit.getScheduler().runTaskLater(EnchantsSquared.getPlugin(), () -> {statusEffect.addStatus(victim.getUniqueId(), realAttacker.getUniqueId(), length, level);}, 1L);
+        CustomStatus statusEffectClass = CustomStatusManager.getInstance().getStatusFromType(this.statusEffect);
+        long length = Double.valueOf(time_base + ((level - 1) * time_lv)).longValue();
+        Bukkit.getScheduler().runTaskLater(EnchantsSquared.getPlugin(), () -> {statusEffectClass.addStatus(victim.getUniqueId(), realAttacker.getUniqueId(), length, level);}, 1L);
         
     }
 

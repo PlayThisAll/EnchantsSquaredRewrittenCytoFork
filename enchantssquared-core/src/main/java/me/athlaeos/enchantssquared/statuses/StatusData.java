@@ -1,4 +1,9 @@
 package me.athlaeos.enchantssquared.statuses;
+
+import me.athlaeos.enchantssquared.managers.CustomStatusManager;
+
+import java.util.UUID;
+
 public class StatusData {
     private final UUID victim;
     private final UUID attacker;
@@ -14,6 +19,8 @@ public class StatusData {
         this.endTime = argEndTime;
         this.enchantLevel = argEnchantLevel;
     }
+
+    //base info
 
     public UUID getVictim() {
         return this.victim;
@@ -33,5 +40,27 @@ public class StatusData {
 
     public int getEnchantLevel() {
         return this.enchantLevel;
+    }
+
+    //advanced utility
+
+    public Long getDuration() {
+        return this.endTime - this.startTime;
+    }
+
+    public Long getRemainingDurationTicks() {
+        return this.endTime - CustomStatusManager.getInstance().getTickCount();
+    }
+
+    public Long getPassedDurationTicks() {
+        return CustomStatusManager.getInstance().getTickCount() - this.startTime;
+    }
+
+    public Double getRemainingDurationPercent() {
+        return (double) (this.getRemainingDurationTicks() / getDuration());
+    }
+
+    public Double getPassedDurationPercent() {
+        return (double) (this.getPassedDurationTicks() / getDuration());
     }
 }
