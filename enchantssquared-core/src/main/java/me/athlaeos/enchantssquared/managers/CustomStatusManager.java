@@ -7,6 +7,7 @@ import com.google.common.collect.HashBiMap;
 
 import me.athlaeos.enchantssquared.EnchantsSquared;
 import me.athlaeos.enchantssquared.statuses.on_attacked.*;
+import me.athlaeos.enchantssquared.statuses.on_damaged.*;
 import me.athlaeos.enchantssquared.statuses.CustomStatus;
 
 import java.util.function.Predicate;
@@ -39,8 +40,8 @@ public class CustomStatusManager {
     }
 
     private void registerStatuses() {
-        registerStatus(new voidTouchedStatus(1, "void_touched"));
-        registerStatus(new voidStruckStatus(2, "void_struck"));
+        registerStatus(new VoidTouchedStatus(1, "void_touched"));
+        registerStatus(new VoidStruckStatus(2, "void_struck"));
     }
 
     private void registerStatus(CustomStatus status) {
@@ -53,7 +54,7 @@ public class CustomStatusManager {
 
     public CustomStatus getStatusFromType(String status) {
         for (CustomStatus s : allStatuses.values()){
-            if (s.getType().equals(status)){
+            if (s.getType().equals(status.toUpperCase())){
                 return s;
             }
         }

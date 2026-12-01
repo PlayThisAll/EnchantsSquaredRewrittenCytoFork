@@ -15,6 +15,7 @@ import me.athlaeos.enchantssquared.managers.EntityEquipmentCacheManager;
 import me.athlaeos.enchantssquared.utility.EntityUtils;
 import me.athlaeos.enchantssquared.utility.ItemUtils;
 import me.athlaeos.enchantssquared.statuses.on_attacked.TriggerOnAttackedStatus;
+import me.athlaeos.enchantssquared.statuses.on_damaged.TriggerOnDamagedStatus;
 import me.athlaeos.enchantssquared.statuses.CustomStatus;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -38,6 +39,9 @@ public class EntityDamageListener implements Listener {
                 for (CustomEnchant enchantment : CustomEnchantManager.getInstance().getEnchantmentsMatchingFilter(c -> c instanceof TriggerOnDamagedEnchantment)){
                     ((TriggerOnDamagedEnchantment) enchantment).onDamaged(e, enchantment.getLevelService(offHand, entity).getLevel(equipment));
                 }
+                for (CustomStatus status : CustomStatusManager.getInstance().getStatusesMatchingFilter(c -> c instanceof TriggerOnDamagedStatus)) {
+                    ((TriggerOnDamagedStatus) status).onDamaged(e);
+                };
             }
         }
     }

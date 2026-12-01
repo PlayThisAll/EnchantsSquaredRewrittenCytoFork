@@ -3,7 +3,6 @@ package me.athlaeos.enchantssquared.statuses.on_attacked;
 import me.athlaeos.enchantssquared.domain.EntityClassificationType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import me.athlaeos.enchantssquared.statuses.StatusData;
 
 public interface TriggerOnAttackedStatus {
     /**

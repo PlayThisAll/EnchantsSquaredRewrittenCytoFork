@@ -111,6 +111,10 @@ public abstract class CustomStatus {
     public void playParticles(StatusData statusData) {
         Entity victim = Bukkit.getEntity(statusData.getVictim());
         Player attacker = Bukkit.getPlayer(statusData.getAttacker());
+        if(victim == null) {
+            removeStatus(statusData);
+            return;
+        }
         if(this.attackerOnly) {
             if(attacker != null) attacker.spawnParticle(
                 particle,

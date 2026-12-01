@@ -1,5 +1,6 @@
 package me.athlaeos.enchantssquared.statuses.on_attacked;
 
+import me.athlaeos.enchantssquared.EnchantsSquared;
 import me.athlaeos.enchantssquared.config.ConfigManager;
 import me.athlaeos.enchantssquared.managers.CustomStatusManager;
 import me.athlaeos.enchantssquared.statuses.CustomStatus;
@@ -11,14 +12,14 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.Particle;
 import org.bukkit.util.Vector;
 
-public class voidTouchedStatus extends CustomStatus implements TriggerOnAttackedStatus {
+public class VoidTouchedStatus extends CustomStatus implements TriggerOnAttackedStatus {
     private final YamlConfiguration config;
     private final double damageBase;
     private final double damageLevel;
     private final double rangedPenalty;
     private final double timeScale;
 
-    public voidTouchedStatus(int id, String type) {
+    public VoidTouchedStatus(int id, String type) {
         super(id, type);
         this.config = ConfigManager.getInstance().getConfig("config.yml").get();
         //todo: intialize and configure this status effect
@@ -30,7 +31,7 @@ public class voidTouchedStatus extends CustomStatus implements TriggerOnAttacked
         setParticle(
             Particle.FALLING_OBSIDIAN_TEAR,
             (Double) 1.25,
-            new Vector(1, 1, 1),
+            new Vector(0.25, 0.25, 0.25),
             8,
             true
         );
@@ -38,14 +39,15 @@ public class voidTouchedStatus extends CustomStatus implements TriggerOnAttacked
 
     public void onAttacked(EntityDamageByEntityEvent e, LivingEntity realAttacker) {
         LivingEntity victim = (LivingEntity) e.getEntity();
-        StatusData data = getStatusData(victim.getUniqueId());
+        StatusData data = getStatusData(victim.getUniqueId(), realAttacker.getUniqueId());
         if(data == null) return;
         if(data.getEndTime() < CustomStatusManager.getInstance().getTickCount()) {
             removeStatus(data);
             return;
         }
-        double baseDamageMulti = damageBase + ((data.getEnchantLevel() - 1) * damageLevel) - 1;
-        double scaledDamageMulti = (baseDamageMulti * (1 - timeScale)) + (baseDamageMulti * timeScale * data.getPassedDurationPercent()) * (1 - rangedPenalty);
+        
+        Double baseDamageMulti = damageBase + ((data.getEnchantLevel() - 1) * damageLevel) - 1;
+        Double scaledDamageMulti = (baseDamageMulti * (1 - timeScale)) + (baseDamageMulti * timeScale * data.getPassedDurationPercent());
         e.setDamage(e.getDamage() * (scaledDamageMulti + 1));
     }
 }

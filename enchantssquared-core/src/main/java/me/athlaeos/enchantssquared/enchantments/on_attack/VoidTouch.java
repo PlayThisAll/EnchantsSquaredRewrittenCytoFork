@@ -7,6 +7,7 @@ import me.athlaeos.enchantssquared.domain.MaterialClassType;
 import me.athlaeos.enchantssquared.utility.ItemUtils;
 import me.athlaeos.enchantssquared.managers.CustomStatusManager;
 import me.athlaeos.enchantssquared.statuses.CustomStatus;
+import me.athlaeos.enchantssquared.statuses.StatusData;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -52,6 +53,8 @@ public class VoidTouch extends CustomEnchant implements TriggerOnAttackEnchantme
         LivingEntity victim = (LivingEntity) e.getEntity();
         if (shouldEnchantmentCancel(level, realAttacker, victim.getLocation())) return;
         CustomStatus statusEffectClass = CustomStatusManager.getInstance().getStatusFromType(this.statusEffect);
+        StatusData data = statusEffectClass.getStatusData(victim.getUniqueId());
+        if(data != null) return;
         long length = Double.valueOf(time_base + ((level - 1) * time_lv)).longValue();
         Bukkit.getScheduler().runTaskLater(EnchantsSquared.getPlugin(), () -> {statusEffectClass.addStatus(victim.getUniqueId(), realAttacker.getUniqueId(), length, level);}, 1L);
     }

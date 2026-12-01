@@ -57,10 +57,10 @@ public class StatusData {
     }
 
     public Double getRemainingDurationPercent() {
-        return (double) (this.getRemainingDurationTicks() / getDuration());
+        return (double) this.getRemainingDurationTicks() / getDuration();
     }
 
     public Double getPassedDurationPercent() {
-        return (double) (this.getPassedDurationTicks() / getDuration());
+        return (double) this.getPassedDurationTicks() / getDuration();
     }
 }

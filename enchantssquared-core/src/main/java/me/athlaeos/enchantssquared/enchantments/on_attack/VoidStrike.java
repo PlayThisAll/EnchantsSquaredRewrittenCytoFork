@@ -58,7 +58,7 @@ public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantm
         if (shouldEnchantmentCancel(level, realAttacker, victim.getLocation())) return;
         CustomStatus statusEffectClass = CustomStatusManager.getInstance().getStatusFromType(this.statusEffect);
         long length = Double.valueOf(time_base + ((level - 1) * time_lv)).longValue();
-        Bukkit.getScheduler().runTaskLater(EnchantsSquared.getPlugin(), () -> {statusEffectClass.addStatus(victim.getUniqueId(), realAttacker.getUniqueId(), length, level);}, 1L);
+        Bukkit.getScheduler().runTaskLater(EnchantsSquared.getPlugin(), () -> {statusEffectClass.addStatus(victim.getUniqueId(), realAttacker.getUniqueId(), length, level);}, 2L);
     }
 
     @Override
