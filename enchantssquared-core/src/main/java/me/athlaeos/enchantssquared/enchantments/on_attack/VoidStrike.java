@@ -2,37 +2,21 @@ package me.athlaeos.enchantssquared.enchantments.on_attack;
 
 import me.athlaeos.enchantssquared.EnchantsSquared;
 import me.athlaeos.enchantssquared.config.ConfigManager;
-import me.athlaeos.enchantssquared.domain.EntityClassificationType;
-import me.athlaeos.enchantssquared.domain.MinecraftVersion;
 import me.athlaeos.enchantssquared.enchantments.*;
-import me.athlaeos.enchantssquared.enchantments.on_death.TriggerOnDeathEnchantment;
 import me.athlaeos.enchantssquared.domain.MaterialClassType;
 import me.athlaeos.enchantssquared.utility.ItemUtils;
 import me.athlaeos.enchantssquared.managers.CustomStatusManager;
 import me.athlaeos.enchantssquared.statuses.CustomStatus;
-import me.athlaeos.enchantssquared.statuses.StatusData;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Projectile;
-import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.util.Vector;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
-import java.util.UUID;
-
-import org.jetbrains.annotations.Nullable;
 
 
 public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantment {
@@ -52,7 +36,7 @@ public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantm
         this.naturallyCompatibleWith = new HashSet<>(config.getStringList("enchantment_configuration.void_strike.compatible_with"));
         this.incompatibleVanillaEnchantments = new HashSet<>(config.getStringList("enchantment_configuration.void_strike.incompatible_vanilla_enchantments"));
         this.incompatibleCustomEnchantments = new HashSet<>(config.getStringList("enchantment_configuration.void_strike.incompatible_custom_enchantments"));
-        this.statusEffect = "void_touch"; //I know- bad practice to harcode it like that...
+        this.statusEffect = "void_struck"; //I know- bad practice to harcode it like that...
         //that's it- my bad design trying to mimic whatever design I found is to blame here.
         //not sure what someone would get out of modifying the status effect though- unless to troll upon a restart.
         //what something does is already hard coded- sure, it's kinda lame to separate length and actuall effects like this-
@@ -67,8 +51,6 @@ public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantm
     public LevelService getLevelService(boolean offHand, LivingEntity entity) {
         return offHand ? offHandLevels : mainHandLevels;
     }
-    //attacker, <victim, logTime>
-    private final Map<UUID, Map<UUID, Long>> voidTouchedSet = new HashMap<>();
 
     @Override
     public void onAttack(EntityDamageByEntityEvent e, int level, LivingEntity realAttacker) {
@@ -77,7 +59,6 @@ public class VoidStrike extends CustomEnchant implements TriggerOnAttackEnchantm
         CustomStatus statusEffectClass = CustomStatusManager.getInstance().getStatusFromType(this.statusEffect);
         long length = Double.valueOf(time_base + ((level - 1) * time_lv)).longValue();
         Bukkit.getScheduler().runTaskLater(EnchantsSquared.getPlugin(), () -> {statusEffectClass.addStatus(victim.getUniqueId(), realAttacker.getUniqueId(), length, level);}, 1L);
-        
     }
 
     @Override

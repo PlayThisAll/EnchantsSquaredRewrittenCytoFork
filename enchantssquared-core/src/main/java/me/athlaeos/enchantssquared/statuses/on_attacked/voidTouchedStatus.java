@@ -7,9 +7,7 @@ import me.athlaeos.enchantssquared.statuses.StatusData;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.Particle;
 import org.bukkit.util.Vector;
 
@@ -17,6 +15,7 @@ public class voidTouchedStatus extends CustomStatus implements TriggerOnAttacked
     private final YamlConfiguration config;
     private final double damageBase;
     private final double damageLevel;
+    private final double rangedPenalty;
     private final double timeScale;
 
     public voidTouchedStatus(int id, String type) {
@@ -25,12 +24,14 @@ public class voidTouchedStatus extends CustomStatus implements TriggerOnAttacked
         //todo: intialize and configure this status effect
         this.damageBase = config.getDouble("status_effect_configuration.void_touched.damage_base");
         this.damageLevel = config.getDouble("status_effect_configuration.void_touched.damage_lv");
+        this.rangedPenalty = config.getDouble("status_effect_configuration.void_touched.ranged_damage_penalty");
         this.timeScale = config.getDouble("status_effect_configuration.void_touched.time_scale");
+
         setParticle(
             Particle.FALLING_OBSIDIAN_TEAR,
             (Double) 1.25,
             new Vector(1, 1, 1),
-            10,
+            8,
             true
         );
     }
@@ -44,8 +45,7 @@ public class voidTouchedStatus extends CustomStatus implements TriggerOnAttacked
             return;
         }
         double baseDamageMulti = damageBase + ((data.getEnchantLevel() - 1) * damageLevel) - 1;
-        double scaledDamageMulti = (baseDamageMulti * (1 - timeScale)) + (baseDamageMulti * timeScale * data.getPassedDurationPercent()) + 1;
-        e.setDamage(e.getDamage() * scaledDamageMulti);
-        removeStatus(data);
+        double scaledDamageMulti = (baseDamageMulti * (1 - timeScale)) + (baseDamageMulti * timeScale * data.getPassedDurationPercent()) * (1 - rangedPenalty);
+        e.setDamage(e.getDamage() * (scaledDamageMulti + 1));
     }
 }
