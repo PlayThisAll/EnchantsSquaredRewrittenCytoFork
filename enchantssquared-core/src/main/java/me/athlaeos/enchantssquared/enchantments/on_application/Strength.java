@@ -1,27 +1,25 @@
-package me.athlaeos.enchantssquared.enchantments.regular_interval;
+package me.athlaeos.enchantssquared.enchantments.on_application;
 
-import me.athlaeos.enchantssquared.AttributeEnchantment;
 import me.athlaeos.enchantssquared.config.ConfigManager;
 import me.athlaeos.enchantssquared.domain.MaterialClassType;
 import me.athlaeos.enchantssquared.enchantments.CustomEnchant;
 import me.athlaeos.enchantssquared.enchantments.LevelService;
 import me.athlaeos.enchantssquared.enchantments.LevelsFromAllEquipment;
-import me.athlaeos.enchantssquared.utility.EntityUtils;
+import me.athlaeos.enchantssquared.managers.CustomEnchantManager;
 import me.athlaeos.enchantssquared.utility.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.event.Listener;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.UUID;
 
-public class Strength extends CustomEnchant implements TriggerOnRegularIntervalsEnchantment, AttributeEnchantment {
+public class Strength extends CustomEnchant implements TriggerOnApplicationEnchantment {
     private final YamlConfiguration config;
     private final Collection<String> incompatibleVanillaEnchantments;
     private final Collection<String> incompatibleCustomEnchantments;
@@ -48,6 +46,7 @@ public class Strength extends CustomEnchant implements TriggerOnRegularIntervals
         this.icon = ItemUtils.getIconFromConfig(config, "enchantment_configuration.strength.icon", createIcon(Material.BLAZE_POWDER));
     }
 
+    //fine, I just won't use it
     private final LevelService levelService = new LevelsFromAllEquipment(this);
     @Override
     public LevelService getLevelService(boolean offHand, LivingEntity entity) {
@@ -151,7 +150,7 @@ public class Strength extends CustomEnchant implements TriggerOnRegularIntervals
 
     @Override
     public String getWorldGuardFlagName() {
-        return "es-deny-barbarian";
+        return null;
     }
 
     @Override
@@ -164,28 +163,22 @@ public class Strength extends CustomEnchant implements TriggerOnRegularIntervals
     private final boolean percentileIncrease;
 
     @Override
-    public long getInterval() {
-        return 20;
-    }
+    public void onApply(ItemStack i) {
+        if(i.getType() == Material.ENCHANTED_BOOK) return;
 
-    @Override
-    public void execute(Entity e, int level) {
-        if (!(e instanceof LivingEntity)) return;
-        if (shouldEnchantmentCancel(level, (LivingEntity) e, e.getLocation())) {
-            EntityUtils.removeUniqueAttribute((LivingEntity) e, "es_strength", Attribute.ATTACK_DAMAGE);
-            return;
-        }
-
+        int level = CustomEnchantManager.getInstance().getEnchantStrength(i, this.type);
         double damageBoost = damageBase + ((level - 1) * damageLv);
-
-        EntityUtils.addUniqueAttribute((LivingEntity) e, STRENGTH_UUID, "es_strength", Attribute.ATTACK_DAMAGE, damageBoost,
+        ItemUtils.itemAddUniqueAttribute(i, STRENGTH_UUID, "es_strength", Attribute.ATTACK_DAMAGE, damageBoost,
                 percentileIncrease ? AttributeModifier.Operation.ADD_SCALAR : AttributeModifier.Operation.ADD_NUMBER);
     }
 
     public static final UUID STRENGTH_UUID = UUID.fromString("50795496-8f0e-4318-9f77-3e11b7e342c5");
 
-    @Override
-    public void cleanAttribute(LivingEntity e) {
-        EntityUtils.removeUniqueAttribute(e, "es_strength", Attribute.ATTACK_DAMAGE);
+    public void onLoad(Player p) {
+        //to do later, might- MIGHT involve reading the player- if I do it here and not log in. or it might be an interval.
+    }
+
+    public void onRemove(ItemStack i) {
+        ItemUtils.itemRemoveUniqueAttribute(i, "es_strength", Attribute.ATTACK_DAMAGE);
     }
 }

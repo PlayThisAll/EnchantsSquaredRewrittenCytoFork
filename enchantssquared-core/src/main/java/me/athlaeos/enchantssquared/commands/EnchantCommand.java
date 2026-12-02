@@ -2,6 +2,7 @@ package me.athlaeos.enchantssquared.commands;
 
 import me.athlaeos.enchantssquared.config.ConfigManager;
 import me.athlaeos.enchantssquared.enchantments.CustomEnchant;
+import me.athlaeos.enchantssquared.enchantments.on_application.TriggerOnApplicationEnchantment;
 import me.athlaeos.enchantssquared.managers.CustomEnchantManager;
 import me.athlaeos.enchantssquared.utility.ChatUtils;
 import me.athlaeos.enchantssquared.utility.EntityUtils;
@@ -68,6 +69,7 @@ public class EnchantCommand implements Command {
 				}
 				CustomEnchantManager.getInstance().removeEnchant(inHandItem, en.getType());
 				if (chosenLevel > 0) CustomEnchantManager.getInstance().addEnchant(inHandItem, en.getType(), chosenLevel);
+				if (en instanceof TriggerOnApplicationEnchantment enchant) enchant.onApply(inHandItem);
 				success = true;
 			}
 			p.updateInventory();

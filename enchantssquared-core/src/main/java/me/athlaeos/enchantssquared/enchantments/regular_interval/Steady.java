@@ -179,13 +179,13 @@ public class Steady extends CustomEnchant implements TriggerOnRegularIntervalsEn
     public void execute(Entity e, int level) {
         if (!(e instanceof LivingEntity)) return;
         if (shouldEnchantmentCancel(level, (LivingEntity) e, e.getLocation())) {
-            EntityUtils.removeUniqueAttribute((LivingEntity) e, "es_steady", Attribute.KNOCKBACK_RESISTANCE);
+            EntityUtils.entityRemoveUniqueAttribute((LivingEntity) e, "es_steady", Attribute.KNOCKBACK_RESISTANCE);
             return;
         }
 
         double resistance = resistanceBase + ((level - 1) * resistanceLv);
 
-        EntityUtils.addUniqueAttribute((LivingEntity) e, STEADY_UUID, "es_steady", Attribute.KNOCKBACK_RESISTANCE, resistance, AttributeModifier.Operation.ADD_NUMBER);
+        EntityUtils.entityAddUniqueAttribute((LivingEntity) e, STEADY_UUID, "es_steady", Attribute.KNOCKBACK_RESISTANCE, resistance, AttributeModifier.Operation.ADD_NUMBER);
 
         if (cleanup && e instanceof Player) stripEnchantmentAttributesFromAllEquipment((Player) e);
     }
@@ -194,7 +194,7 @@ public class Steady extends CustomEnchant implements TriggerOnRegularIntervalsEn
 
     @Override
     public void cleanAttribute(LivingEntity e) {
-        EntityUtils.removeUniqueAttribute(e, "es_steady", Attribute.KNOCKBACK_RESISTANCE);
+        EntityUtils.entityRemoveUniqueAttribute(e, "es_steady", Attribute.KNOCKBACK_RESISTANCE);
     }
 
     private void stripEnchantmentAttributesFromAllEquipment(Player p){

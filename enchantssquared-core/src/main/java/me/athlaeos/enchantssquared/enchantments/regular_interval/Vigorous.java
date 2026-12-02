@@ -182,13 +182,13 @@ public class Vigorous extends CustomEnchant implements TriggerOnRegularIntervals
     public void execute(Entity e, int level) {
         if (!(e instanceof LivingEntity)) return;
         if (shouldEnchantmentCancel(level, (LivingEntity) e, e.getLocation())) {
-            EntityUtils.removeUniqueAttribute((LivingEntity) e, "es_vigorous", Attribute.MAX_HEALTH);
+            EntityUtils.entityRemoveUniqueAttribute((LivingEntity) e, "es_vigorous", Attribute.MAX_HEALTH);
             return;
         }
 
         double healthBoost = healthBase + ((level - 1) * healthLv);
 
-        EntityUtils.addUniqueAttribute((LivingEntity) e, HEALTH_UUID, "es_vigorous", Attribute.MAX_HEALTH, healthBoost,
+        EntityUtils.entityAddUniqueAttribute((LivingEntity) e, HEALTH_UUID, "es_vigorous", Attribute.MAX_HEALTH, healthBoost,
                 percentileIncrease ? AttributeModifier.Operation.ADD_SCALAR : AttributeModifier.Operation.ADD_NUMBER);
 
         if (cleanup && e instanceof Player) stripEnchantmentAttributesFromAllEquipment((Player) e);
@@ -217,6 +217,6 @@ public class Vigorous extends CustomEnchant implements TriggerOnRegularIntervals
 
     @Override
     public void cleanAttribute(LivingEntity e) {
-        EntityUtils.removeUniqueAttribute(e, "es_vigorous", Attribute.MAX_HEALTH);
+        EntityUtils.entityRemoveUniqueAttribute(e, "es_vigorous", Attribute.MAX_HEALTH);
     }
 }

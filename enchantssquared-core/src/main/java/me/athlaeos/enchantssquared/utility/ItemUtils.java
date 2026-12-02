@@ -4,10 +4,13 @@ import me.athlaeos.enchantssquared.EnchantsSquared;
 import me.athlaeos.enchantssquared.managers.EntityEquipmentCacheManager;
 import me.athlaeos.valhallammo.item.CustomDurabilityManager;
 import me.athlaeos.valhallammo.item.ItemBuilder;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.EntityEffect;
 import org.bukkit.Material;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -161,5 +164,21 @@ public class ItemUtils {
                 if (setOwnership) drop.setOwner(player.getUniqueId());
             }
         }
+    }
+
+    public static void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation){
+        EnchantsSquared.getNms().itemAddUniqueAttribute(i, uuid, identifier, type, amount, operation);
+    }
+
+    public static boolean itemHasUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type){
+        return EnchantsSquared.getNms().itemHasUniqueAttribute(i, uuid, identifier, type);
+    }
+
+    public static double itemGetUniqueAttributeValue(ItemStack i, UUID uuid, String identifier, Attribute type){
+        return EnchantsSquared.getNms().itemGetUniqueAttributeValue(i, uuid, identifier, type);
+    }
+
+    public static void itemRemoveUniqueAttribute(ItemStack i, String identifier, Attribute type){
+        EnchantsSquared.getNms().itemRemoveUniqueAttribute(i, identifier, type);
     }
 }

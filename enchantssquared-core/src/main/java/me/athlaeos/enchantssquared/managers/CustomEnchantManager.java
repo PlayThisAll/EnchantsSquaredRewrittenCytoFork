@@ -8,6 +8,7 @@ import me.athlaeos.enchantssquared.domain.AnvilCombinationResult;
 import me.athlaeos.enchantssquared.domain.MaterialClassType;
 import me.athlaeos.enchantssquared.domain.MinecraftVersion;
 import me.athlaeos.enchantssquared.enchantments.CustomEnchant;
+import me.athlaeos.enchantssquared.enchantments.on_application.*;
 import me.athlaeos.enchantssquared.enchantments.on_attack.*;
 import me.athlaeos.enchantssquared.enchantments.on_attacked.*;
 import me.athlaeos.enchantssquared.enchantments.on_block_break.*;
@@ -128,6 +129,7 @@ public class CustomEnchantManager {
 
     public void enchantForPlayer(ItemStack item, Player p){
         setItemEnchants(item, getRandomEnchantments(item, p, maxEnchantsFromTable, false, getCompatibleEnchants(item, p.getGameMode())));
+        getItemsEnchantsFromPDC(item).forEach((en, v) -> {if(en instanceof TriggerOnApplicationEnchantment enchant) enchant.onApply(item);});
     }
 
     /**
@@ -287,6 +289,7 @@ public class CustomEnchantManager {
                 !itemsEnchants.containsKey(associatedEnchant)) return false;
 
         itemsEnchants.remove(associatedEnchant);
+        if(associatedEnchant instanceof TriggerOnApplicationEnchantment en) en.onRemove(item);
 
         setItemEnchants(item, itemsEnchants);
         return true;
