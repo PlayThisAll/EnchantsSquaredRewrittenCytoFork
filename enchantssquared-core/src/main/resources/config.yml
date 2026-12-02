@@ -759,6 +759,7 @@ enchantment_configuration:
     # damage_base and damage_lv with such numbers to get the amounts you want
     damage_base: 3
     damage_lv: 3
+    activeSlot: HAND
     trade_enabled: true
     trade_cost_base_lower: 16
     trade_cost_base_upper: 32

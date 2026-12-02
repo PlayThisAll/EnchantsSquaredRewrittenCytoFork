@@ -10,10 +10,10 @@ import org.bukkit.Material;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -166,8 +166,8 @@ public class ItemUtils {
         }
     }
 
-    public static void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation){
-        EnchantsSquared.getNms().itemAddUniqueAttribute(i, uuid, identifier, type, amount, operation);
+    public static void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot){
+        EnchantsSquared.getNms().itemAddUniqueAttribute(i, uuid, identifier, type, amount, operation, slot);
     }
 
     public static boolean itemHasUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type){

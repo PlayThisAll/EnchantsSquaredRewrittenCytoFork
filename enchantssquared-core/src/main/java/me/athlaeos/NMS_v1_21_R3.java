@@ -11,6 +11,9 @@ import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
+
 import java.util.UUID;
 
 public class NMS_v1_21_R3 implements NMS {
@@ -46,17 +49,16 @@ public class NMS_v1_21_R3 implements NMS {
         if (instance != null) instance.getModifiers().stream().filter(m -> m != null && (m.getKey().equals(key) || m.getName().equals(identifier))).forEach(instance::removeModifier);
     }
 
-        @Override
-    public void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation) {
-        ItemMeta itemMeta = i.getItemMeta();
-        if (itemMeta != null) {
-            NamespacedKey key = new NamespacedKey(EnchantsSquared.getPlugin(), identifier);
-            if(itemMeta.getAttributeModifiers(type) != null) {
-                itemMeta.getAttributeModifiers(type).stream().filter(m -> m != null && m.getName().equals(identifier)).forEach(m -> itemMeta.removeAttributeModifier(type, m));
-            }
-            itemMeta.addAttributeModifier(type, new AttributeModifier(uuid, identifier, amount, operation));
-            i.setItemMeta(itemMeta);
+    @Override
+    public void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot) {
+        NamespacedKey key = new NamespacedKey(EnchantsSquared.getPlugin(), identifier);
+        ItemAttributeModifiers.Builder modifiers = ItemAttributeModifiers.itemAttributes();
+        for(ItemAttributeModifiers.Entry modifier : i.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS).modifiers()) {
+            if(modifier.modifier().getName() == identifier) continue;
+            modifiers.addModifier(modifier.attribute(), modifier.modifier());
         }
+        modifiers.addModifier(type, new AttributeModifier(key, amount, operation, slot));
+        i.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS, modifiers);
     }
 
     @Override
@@ -76,12 +78,11 @@ public class NMS_v1_21_R3 implements NMS {
 
     @Override
     public void itemRemoveUniqueAttribute(ItemStack i, String identifier, Attribute type) {
-        ItemMeta itemMeta = i.getItemMeta();
-        if (itemMeta != null) {
-            if(itemMeta.getAttributeModifiers(type) == null) return;
-            NamespacedKey key = new NamespacedKey(EnchantsSquared.getPlugin(), identifier);
-            itemMeta.getAttributeModifiers(type).stream().filter(m -> m != null && m.getName().equals(identifier)).forEach(m -> itemMeta.removeAttributeModifier(type, m));
-            i.setItemMeta(itemMeta);
+        ItemAttributeModifiers.Builder modifiers = ItemAttributeModifiers.itemAttributes();
+        for(ItemAttributeModifiers.Entry modifier : i.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS).modifiers()) {
+            if(modifier.modifier().getName() == identifier) continue;
+            modifiers.addModifier(modifier.attribute(), modifier.modifier());
         }
+        i.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS, modifiers);
     }
 }

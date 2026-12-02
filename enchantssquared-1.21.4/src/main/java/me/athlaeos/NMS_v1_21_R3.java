@@ -47,7 +47,7 @@ public class NMS_v1_21_R3 implements NMS {
     }
 
         @Override
-    public void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation) {
+    public void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot) {
         ItemMeta itemMeta = i.getItemMeta();
         if (itemMeta != null){
             NamespacedKey key = new NamespacedKey(EnchantsSquared.getPlugin(), identifier);

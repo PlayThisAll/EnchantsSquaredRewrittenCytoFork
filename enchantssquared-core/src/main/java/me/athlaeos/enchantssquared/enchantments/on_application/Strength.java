@@ -13,6 +13,7 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
@@ -42,6 +43,7 @@ public class Strength extends CustomEnchant implements TriggerOnApplicationEncha
         this.damageBase = config.getDouble("enchantment_configuration.strength.damage_base");
         this.damageLv = config.getDouble("enchantment_configuration.strength.damage_lv");
         this.percentileIncrease = config.getBoolean("enchantment_configuration.strength.percentile_increase");
+        this.slot = EquipmentSlotGroup.getByName(config.getString("enchantment_configuration.strength.activeSlot"));
 
         this.icon = ItemUtils.getIconFromConfig(config, "enchantment_configuration.strength.icon", createIcon(Material.BLAZE_POWDER));
     }
@@ -161,7 +163,7 @@ public class Strength extends CustomEnchant implements TriggerOnApplicationEncha
     private final double damageBase;
     private final double damageLv;
     private final boolean percentileIncrease;
-
+    private final EquipmentSlotGroup slot;
     @Override
     public void onApply(ItemStack i) {
         if(i.getType() == Material.ENCHANTED_BOOK) return;
@@ -169,7 +171,8 @@ public class Strength extends CustomEnchant implements TriggerOnApplicationEncha
         int level = CustomEnchantManager.getInstance().getEnchantStrength(i, this.type);
         double damageBoost = damageBase + ((level - 1) * damageLv);
         ItemUtils.itemAddUniqueAttribute(i, STRENGTH_UUID, "es_strength", Attribute.ATTACK_DAMAGE, damageBoost,
-                percentileIncrease ? AttributeModifier.Operation.ADD_SCALAR : AttributeModifier.Operation.ADD_NUMBER);
+                percentileIncrease ? AttributeModifier.Operation.ADD_SCALAR : AttributeModifier.Operation.ADD_NUMBER,
+                slot);
     }
 
     public static final UUID STRENGTH_UUID = UUID.fromString("50795496-8f0e-4318-9f77-3e11b7e342c5");

@@ -5,6 +5,7 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -40,7 +41,7 @@ public class NMS_default implements NMS {
     }
 
     @Override
-    public void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation) {
+    public void itemAddUniqueAttribute(ItemStack i, UUID uuid, String identifier, Attribute type, double amount, AttributeModifier.Operation operation, EquipmentSlotGroup slot) {
         ItemMeta itemMeta = i.getItemMeta();
         if (itemMeta != null){
             itemMeta.getAttributeModifiers(type).stream().filter(m -> m != null && m.getName().equals(identifier)).forEach(m -> itemMeta.removeAttributeModifier(type, m));
